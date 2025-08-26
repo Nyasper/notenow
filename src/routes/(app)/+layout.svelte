@@ -4,8 +4,13 @@
 	import { enhance } from '$app/forms';
 	import { ChevronDown, MoonIcon, NotebookPen, Plus, StickyNote, Sun } from '@lucide/svelte';
 	import { page } from '$app/state';
+	import { Toaster } from 'svelte-sonner';
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
+
+	let selectedWorkspaceID = $derived(
+		page.route.id === '/(app)/(workspace)/w/[wid]' && page.params.wid
+	);
 </script>
 
 <div class="flex h-svh flex-col">
@@ -71,6 +76,20 @@
 	</div>
 </div>
 
+<Toaster />
+
+<svelte:head>
+	<title>{page.data.title ? `${page.data.title} | NoteNow` : 'NoteNow'}</title>
+	<meta
+		property="og:title"
+		content={page.data.title ? `${page.data.title} | NoteNow` : 'NoteNow'}
+	/>
+	{#if page.data.description}
+		<meta property="og:description" content={page.data.description} />
+		<meta name="description" content={page.data.description} />
+	{/if}
+</svelte:head>
+
 {#snippet workspacesSubmenu()}
 	<li>
 		<button
@@ -102,6 +121,9 @@
 							</div>
 						</div>
 						<p>{workspace.name}</p>
+						{#if selectedWorkspaceID === workspace.id}
+							<div class="badge badge-sm rounded-lg">Current</div>
+						{/if}
 					</a>
 				</li>
 			{:else}
