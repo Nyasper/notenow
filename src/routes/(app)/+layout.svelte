@@ -5,6 +5,8 @@
 	import { ChevronDown, MoonIcon, NotebookPen, Plus, StickyNote, Sun } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { Toaster } from 'svelte-sonner';
+	import { handlePopoverLink } from '$lib/utils';
+	import PushStateModal from './pushStateModal.svelte';
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
 
@@ -90,6 +92,8 @@
 	{/if}
 </svelte:head>
 
+<PushStateModal />
+
 {#snippet workspacesSubmenu()}
 	<li>
 		<button
@@ -130,7 +134,11 @@
 				<li class="mx-1">No Workspaces Yet</li>
 			{/each}
 			<li>
-				<a href="/new" class="btn btn-sm bg-base-300 mt-3 w-full rounded-md">
+				<a
+					href="/new"
+					class="btn btn-sm bg-base-300 mt-3 w-full rounded-md"
+					onclick={handlePopoverLink('newWorkspace')}
+				>
 					<Plus size={16} />
 					New Workspace</a
 				>

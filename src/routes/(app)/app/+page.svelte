@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { FilePenLine, ShieldUser, StickyNote, View } from '@lucide/svelte';
 	import type { PageProps } from './$types';
+	import { handlePopoverLink } from '$lib/utils';
 
 	let { data }: PageProps = $props();
 </script>
@@ -36,7 +37,11 @@
 			<div>
 				<p class="text-center">No Workspaces Yet</p>
 				<div class="text-end">
-					<a href="/new" class="btn btn-primary rounded-md">Create a Workspace</a>
+					<a
+						href="/new"
+						onclick={handlePopoverLink('newWorkspace')}
+						class="btn btn-primary rounded-md">Create a Workspace</a
+					>
 				</div>
 			</div>
 		{/if}

@@ -1,7 +1,10 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
 	import { Settings, StickyNote, User } from '@lucide/svelte';
+
 	import { page } from '$app/state';
+	import FormMessage from '$components/FormMessage.svelte';
+	import { handlePopoverLink } from '$lib/utils';
 
 	let { data, children }: LayoutProps = $props();
 </script>
@@ -21,7 +24,11 @@
 			</div>
 			<div>
 				<!-- TODO: CHECK IF USER CAN UPDATE WORKSPACE -->
-				<a class="btn btn-sm rounded-md" href="/w/{data.workspace.id}/edit">Edit</a>
+				<a
+					class="btn btn-sm rounded-md"
+					href="/w/{data.workspace.id}/edit"
+					onclick={handlePopoverLink('editWorkspace')}>Edit</a
+				>
 			</div>
 		</div>
 		<div class="flex-1 overflow-y-auto p-2">
@@ -58,6 +65,9 @@
 		</div>
 	</div>
 	<div class="prose max-h-full max-w-none flex-1 overflow-y-auto p-6">
+		{#if page.form?.message}
+			<FormMessage message={page.form?.message} />
+		{/if}
 		{@render children()}
 	</div>
 </div>

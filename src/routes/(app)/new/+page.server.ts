@@ -1,71 +1,64 @@
-import { fail, redirect, type Actions } from '@sveltejs/kit';
+import { redirect, type Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { db } from '$lib/server/db';
 import { roles, workspaceAccess, workspaces } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
 import { superValidate } from 'sveltekit-superforms';
-import { zod4 } from 'sveltekit-superforms/adapters';
+import { zod } from 'sveltekit-superforms/adapters';
 import { workspaceSchema } from '$lib/schemas/workspace-schema';
+import { fail } from 'sveltekit-superforms';
+import { message } from 'sveltekit-superforms';
 
 export const load = (async ({ locals }) => {
 	if (!locals.session) {
 		return redirect(307, '/signin');
 	}
+
 	return {
-		form: await superValidate(zod4(workspaceSchema))
+		form: await superValidate(zod(workspaceSchema))
 	};
 }) satisfies PageServerLoad;
 
 export const actions = {
-	createWorkspace: async ({ locals, request }) => {
+	default: async ({ request, locals }) => {
+		await new Promise((resolve) => setTimeout(resolve, 3000));
+		const form = await superValidate(request, zod(workspaceSchema));
 		if (!locals.session) {
-			return fail(401, { message: 'Unauthorized', name: '' });
-		}
-		const data = await request.formData();
-		const name = data.get('name');
-		if (!name) {
-			return fail(400, { message: 'Name is Required!', name: '' });
+			return message(form, 'Unauthorized', { status: 401 });
 		}
 
-		if (name.toString().length < 4) {
-			return fail(400, { message: 'Name must be at least 4 characters long', name: '' });
+		if (!form.valid) {
+			return fail(400, { form });
 		}
 
-		let newWorkspaceId: string = '';
-		//db transaction
+		const { name } = form.data;
+
+		let _newWorkspace;
 		try {
-			const _newWorkspace = await db.transaction(async (tx) => {
+			_newWorkspace = await db.transaction(async (tx) => {
 				const [newWorkspace] = await tx
 					.insert(workspaces)
 					.values({
-						name: name.toString()
+						name
 					})
 					.returning({ id: workspaces.id });
-
-				if (!newWorkspace) {
-					throw new Error('Failed to create workspace');
-				}
-				newWorkspaceId = newWorkspace.id;
-				const [adminRole] = await tx.select().from(roles).where(eq(roles.name, 'admin')).limit(1);
-
-				if (!adminRole) {
-					throw new Error('Admin role not found');
-				}
-
+				if (!newWorkspace) throw new Error('Workspace creation failed!');
+				const [adminRole] = await tx.select().from(roles).where(eq(roles.name, 'admin'));
+				if (!adminRole) throw new Error('Admin role not found');
 				await tx.insert(workspaceAccess).values({
 					userId: locals.session.user.id,
 					workspaceId: newWorkspace.id,
 					roleId: adminRole.id
 				});
+				return newWorkspace;
 			});
 		} catch (error) {
-			console.error('Error creating workspace:', error);
-			return fail(500, { message: 'Failed to create workspace', name });
+			// Report
+			console.log(error);
+			return message(form, 'An error has occurred!', { status: 500 });
+			// return fail(500, { message: 'An error has occurred!', name });
 		}
-		return redirect(303, `/w/${newWorkspaceId}`); // Redirect to the new workspace page
-
-		return {
-			message: 'Workspace created successfully'
-		};
+		redirect(303, `/w/${_newWorkspace.id}`);
+		// return { message: 'Workspace created successfully!' };
 	}
 } satisfies Actions;
