@@ -1,1 +1,6 @@
-<h1>+error.svelte in root</h1>
+<script lang="ts">
+	import { page } from '$app/state';
+</script>
+
+<h1>Error: {page.error?.message}</h1>
+<p>Status: {page.status}</p>

@@ -7,6 +7,7 @@ const authHandle: Handle = async ({ event, resolve }) => {
 	const session = await auth.api.getSession({
 		headers: event.request.headers
 	});
+
 	if (session) {
 		event.locals.session = session;
 	}
@@ -23,10 +24,10 @@ export const handle1: Handle = async ({ event, resolve }) => {
 	});
 	return response;
 };
-export const handle = sequence(handle1);
+export const handle = sequence(authHandle);
 
 export const handleError: HandleServerError = async ({ error, event, status, message }) => {
-	// console.log(error, event, status, message);
+	console.log(error, event, status, message);
 	// Report error and send event for extra context
 	// Sentry.captureException(error, {
 	// 	extra: { event, status }

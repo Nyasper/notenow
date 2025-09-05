@@ -7,17 +7,12 @@ export const auth = betterAuth({
 	baseURL: env.BETTER_AUTH_URL,
 	basePath: '/api/auth',
 	emailAndPassword: {
-		enabled: true,
-		requireEmailVerification: true
+		enabled: true
 	},
 	database: drizzleAdapter(db, {
 		provider: 'pg',
 		usePlural: true
 	}),
-	emailVerification: {
-		sendOnSignInUp: true,
-		autoSignInAfterVerification: true
-	},
 	user: {
 		additionalFields: {
 			username: {

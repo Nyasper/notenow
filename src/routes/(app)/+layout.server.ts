@@ -9,9 +9,11 @@ import {
 } from '$lib/server/db/schema';
 import { and, desc, eq } from 'drizzle-orm';
 import type { LayoutServerLoad } from './$types';
+import { redirect } from '@sveltejs/kit';
 
 export const load = (async ({ locals }) => {
-	const user = locals.session.user || null;
+	const user = locals?.session?.user || null;
+	if (!user) redirect(303, '/signin');
 
 	if (user) {
 		const workspacePromise = db
@@ -64,8 +66,12 @@ export const load = (async ({ locals }) => {
 			recentNotesPromise
 		]);
 
+		console.log('workspace:', workspace);
+		console.log('recentPages:', recentPages);
+		console.log('recentNotes:', recentNotes);
+
 		return {
-			user: locals.session.user,
+			user: locals?.session?.user,
 			workspace,
 			recentPages,
 			recentNotes

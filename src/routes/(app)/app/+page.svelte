@@ -6,13 +6,25 @@
 	let { data }: PageProps = $props();
 </script>
 
+{#snippet roleIcon(role: 'admin' | 'viewer' | 'editor')}
+	<span class="tooltip" data-tip={role.charAt(0).toUpperCase() + role.slice(1)}>
+		{#if role === 'admin'}
+			<ShieldUser size="16" />
+		{:else if role === 'viewer'}
+			<View size="16" />
+		{:else if role === 'editor'}
+			<FilePenLine size="16" />
+		{/if}
+	</span>
+{/snippet}
+
 <div class=" h-full overflow-y-auto">
 	<div class="prose container! mx-auto pb-10">
 		<div>
 			<h2 class="text-3xl">Welcome, {data.user?.name}</h2>
 		</div>
 
-		<h3>Your Workspaces</h3>
+		<h3>Your workspace</h3>
 		{#if data.workspace && data.workspace.length > 0}
 			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
 				{#each data.workspace as workspace}
@@ -35,11 +47,11 @@
 			</div>
 		{:else}
 			<div>
-				<p class="text-center">No Workspaces Yet</p>
+				<p class="text-center">No workspace Yet</p>
 				<div class="text-end">
 					<a
-						href="/new"
 						onclick={handlePopoverLink('newWorkspace')}
+						href="/new"
 						class="btn btn-primary rounded-md">Create a Workspace</a
 					>
 				</div>
@@ -91,15 +103,3 @@
 		{/if}
 	</div>
 </div>
-
-{#snippet roleIcon(role: 'admin' | 'viewer' | 'editor')}
-	<span class="tooltip" data-tip={role.charAt(0).toUpperCase() + role.slice(1)}>
-		{#if role === 'admin'}
-			<ShieldUser size="16" />
-		{:else if role === 'viewer'}
-			<View size="16" />
-		{:else if role === 'editor'}
-			<FilePenLine size="16" />
-		{/if}
-	</span>
-{/snippet}

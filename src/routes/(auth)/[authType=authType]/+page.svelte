@@ -53,7 +53,7 @@
 
 			<div class="mt-4">
 				{#if page.params.authType === 'signin'}
-					<form method="POST" use:loginFormEnhance action="?/login">
+					<form method="POST" action="?/login" use:loginFormEnhance>
 						<div class="mb-4">
 							<Field form={loginForm} name="email">
 								<Control>
