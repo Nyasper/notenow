@@ -8,11 +8,10 @@ import { zod } from 'sveltekit-superforms/adapters';
 import { workspaceSchema } from '$lib/schemas/workspace-schema';
 import { fail } from 'sveltekit-superforms';
 import { message } from 'sveltekit-superforms';
+import { requireLogin } from '$lib/utils';
 
 export const load = (async ({ locals }) => {
-	if (!locals.session) {
-		return redirect(307, '/signin');
-	}
+	requireLogin();
 
 	return {
 		form: await superValidate(zod(workspaceSchema))
@@ -46,7 +45,7 @@ export const actions = {
 				const [adminRole] = await tx.select().from(roles).where(eq(roles.name, 'admin'));
 				if (!adminRole) throw new Error('Admin role not found');
 				await tx.insert(workspaceAccess).values({
-					userId: locals.session.user.id,
+					userId: locals.session!.user.id,
 					workspaceId: newWorkspace.id,
 					roleId: adminRole.id
 				});

@@ -5,7 +5,7 @@ import { zod } from 'sveltekit-superforms/adapters';
 import { userLoginSchema } from '$lib/schemas/login-schema';
 import { userRegisterSchema } from '$lib/schemas/register-schema';
 import { auth } from '$lib/server/auth';
-import { getGravatarUrl } from '$lib/utils';
+import { getGravatarUrl, requireLogin } from '$lib/utils';
 import { APIError } from 'better-auth/api';
 import { env } from '$env/dynamic/private';
 import { parse } from 'cookie';
@@ -15,6 +15,7 @@ export const load = (async ({ locals }) => {
 	if (locals.session) {
 		redirect(307, '/app');
 	}
+
 	return {
 		loginForm: await superValidate(
 			{
@@ -37,7 +38,7 @@ export const load = (async ({ locals }) => {
 }) satisfies PageServerLoad;
 
 export const actions = {
-	login: async ({ request, cookies }) => {
+	login: async ({ request, cookies, url }) => {
 		const form = await superValidate(request, zod(userLoginSchema));
 		if (!form.valid) {
 			return fail(400, { form });
@@ -75,7 +76,7 @@ export const actions = {
 				status: 500
 			});
 		}
-		redirect(303, '/app');
+		redirect(303, url.searchParams.get('redirectTo') || '/app');
 	},
 	register: async ({ request }) => {
 		const form = await superValidate(request, zod(userRegisterSchema));
@@ -114,5 +115,28 @@ export const actions = {
 			console.error('Registration error:', error);
 			return message(form, errorMessage, { status: 400 });
 		}
+	},
+	githubSignIn: async ({ url }) => {
+		let ghRedirect;
+		try {
+			const res = await auth.api.signInSocial({
+				body: {
+					provider: 'github',
+					callbackURL: url.searchParams.get('redirectTo') || '/app'
+				}
+			});
+			ghRedirect = res.url;
+		} catch (error) {
+			console.log(error);
+			return fail(500, {
+				message: 'An error has occurred'
+			});
+		}
+		if (!ghRedirect) {
+			return fail(500, {
+				message: 'An error has occurred'
+			});
+		}
+		redirect(303, ghRedirect);
 	}
 } satisfies Actions;

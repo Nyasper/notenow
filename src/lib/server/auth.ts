@@ -13,6 +13,17 @@ export const auth = betterAuth({
 		provider: 'pg',
 		usePlural: true
 	}),
+	socialProviders: {
+		github: {
+			clientId: env.GITHUB_CLIENT_ID!,
+			clientSecret: env.GITHUB_CLIENT_SECRET!,
+			mapProfileToUser: (profile) => {
+				return {
+					username: profile.login
+				};
+			}
+		}
+	},
 	user: {
 		additionalFields: {
 			username: {

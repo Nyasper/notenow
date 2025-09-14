@@ -10,10 +10,10 @@ import {
 import { and, desc, eq } from 'drizzle-orm';
 import type { LayoutServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
+import { requireLogin } from '$lib/utils';
 
 export const load = (async ({ locals }) => {
-	const user = locals?.session?.user || null;
-	if (!user) redirect(303, '/signin');
+	const { user } = requireLogin();
 
 	if (user) {
 		const workspacePromise = db

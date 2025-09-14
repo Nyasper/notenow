@@ -6,8 +6,10 @@ import { and, eq } from 'drizzle-orm';
 import { pageAccess, pages, workspaces } from '$lib/server/db/schema';
 import { title } from 'process';
 import { create } from 'domain';
+import { requireLogin } from '$lib/utils';
 
 export const load = (async ({ locals, route, params, untrack }) => {
+	requireLogin();
 	const isPage = untrack(() => route.id).startsWith('/(app)/(workspace)/p/[pid]');
 	const workspaceId = isPage ? await getWorkspaceIdFromPageId(params.pid!) : params.wid;
 	console.log('ejecutando workspaces layout');
@@ -33,7 +35,7 @@ export const load = (async ({ locals, route, params, untrack }) => {
 		})
 		.from(pages)
 		.innerJoin(pageAccess, eq(pages.id, pageAccess.pageId))
-		.where(and(eq(pages.workspaceId, workspaceId), eq(pageAccess.userId, locals.session.user.id)));
+		.where(and(eq(pages.workspaceId, workspaceId), eq(pageAccess.userId, locals.session!.user.id)));
 
 	return {
 		workspace,
