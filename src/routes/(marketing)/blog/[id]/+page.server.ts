@@ -4,6 +4,8 @@ import Rect from '$lib/rect.js';
 import type { Post, PostComment } from '$lib/types.js';
 import { error } from '@sveltejs/kit';
 
+export const prerender = 'auto';
+
 export const load = async ({ params, fetch, depends }) => {
 	// await parent();
 	depends('blog:single_page');

@@ -10,7 +10,7 @@ import {
 import { and, desc, eq } from 'drizzle-orm';
 import type { LayoutServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { requireLogin } from '$lib/utils';
+import { requireLogin } from '$lib/server/auth';
 
 export const load = (async ({ locals }) => {
 	const { user } = requireLogin();

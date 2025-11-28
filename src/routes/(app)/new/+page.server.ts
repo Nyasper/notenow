@@ -8,9 +8,9 @@ import { zod } from 'sveltekit-superforms/adapters';
 import { workspaceSchema } from '$lib/schemas/workspace-schema';
 import { fail } from 'sveltekit-superforms';
 import { message } from 'sveltekit-superforms';
-import { requireLogin } from '$lib/utils';
+import { requireLogin } from '$lib/server/auth';
 
-export const load = (async ({ locals }) => {
+export const load = (async () => {
 	requireLogin();
 
 	return {

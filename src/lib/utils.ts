@@ -34,14 +34,3 @@ export function getGravatarUrl(email: string, size = 80) {
 	const hash = crypto.createHash('sha256').update(trimmedEmail).digest('hex');
 	return `https://www.gravatar.com/avatar/${hash}?s=${size}&d=identicon`;
 }
-
-export function requireLogin() {
-	const { locals, url } = getRequestEvent();
-	if (!locals.session) {
-		const redirectTo = url.pathname + url.search;
-		const searchParams = new URLSearchParams({ redirectTo });
-		console.log({ redirectTo, searchParams });
-		redirect(307, `/signin?${new URLSearchParams({ redirectTo })}`);
-	}
-	return locals.session;
-}

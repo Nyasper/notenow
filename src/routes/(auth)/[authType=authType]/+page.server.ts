@@ -5,7 +5,7 @@ import { zod } from 'sveltekit-superforms/adapters';
 import { userLoginSchema } from '$lib/schemas/login-schema';
 import { userRegisterSchema } from '$lib/schemas/register-schema';
 import { auth } from '$lib/server/auth';
-import { getGravatarUrl, requireLogin } from '$lib/utils';
+import { getGravatarUrl } from '$lib/utils';
 import { APIError } from 'better-auth/api';
 import { env } from '$env/dynamic/private';
 import { parse } from 'cookie';
@@ -15,7 +15,6 @@ export const load = (async ({ locals }) => {
 	if (locals.session) {
 		redirect(307, '/app');
 	}
-
 	return {
 		loginForm: await superValidate(
 			{
@@ -38,6 +37,29 @@ export const load = (async ({ locals }) => {
 }) satisfies PageServerLoad;
 
 export const actions = {
+	githubSignIn: async ({ url }) => {
+		let ghRedirect;
+		try {
+			const res = await auth.api.signInSocial({
+				body: {
+					provider: 'github',
+					callbackURL: url.searchParams.get('redirectTo') || '/app'
+				}
+			});
+			ghRedirect = res.url;
+		} catch (error) {
+			console.log(error);
+			return fail(500, {
+				message: 'An error has occurred'
+			});
+		}
+		if (!ghRedirect) {
+			return fail(500, {
+				message: 'An error has occurred'
+			});
+		}
+		redirect(303, ghRedirect);
+	},
 	login: async ({ request, cookies, url }) => {
 		const form = await superValidate(request, zod(userLoginSchema));
 		if (!form.valid) {
@@ -63,7 +85,8 @@ export const actions = {
 			const setCookieHeader = res.headers.get('set-cookie');
 			if (setCookieHeader) {
 				const parsedCookie = parse(setCookieHeader);
-				cookies.set('better-auth.session_token', parsedCookie['better-auth.session_token'], {
+				const name = Object.keys(parsedCookie)[0];
+				cookies.set(name, parsedCookie[name], {
 					path: '/',
 					httpOnly: true,
 					sameSite: 'lax',
@@ -71,7 +94,8 @@ export const actions = {
 					maxAge: +parsedCookie['Max-Age']
 				});
 			}
-		} catch {
+		} catch (error) {
+			console.log(error);
 			return message(form, 'An error has occurred', {
 				status: 500
 			});
@@ -98,45 +122,14 @@ export const actions = {
 					callbackURL: `${env.BETTER_AUTH_URL}/app`
 				}
 			});
-			// await auth.api.signInEmail({
-			// 	headers: request.headers,
-			// 	body: {
-			// 		email,
-			// 		password
-			// 	}
-			// });
-			return message(form, 'User registered successfully!');
+			return message(form, 'A Confirmation E-mail has been sent to your email address.');
 		} catch (error) {
 			let errorMessage = 'An error has occurred!';
 			if (error instanceof APIError) {
 				const duplicateUsername = error?.body?.details?.constraint_name === 'users_username_unique';
 				errorMessage = duplicateUsername ? 'Username already exists' : error.message;
 			}
-			console.error('Registration error:', error);
 			return message(form, errorMessage, { status: 400 });
 		}
-	},
-	githubSignIn: async ({ url }) => {
-		let ghRedirect;
-		try {
-			const res = await auth.api.signInSocial({
-				body: {
-					provider: 'github',
-					callbackURL: url.searchParams.get('redirectTo') || '/app'
-				}
-			});
-			ghRedirect = res.url;
-		} catch (error) {
-			console.log(error);
-			return fail(500, {
-				message: 'An error has occurred'
-			});
-		}
-		if (!ghRedirect) {
-			return fail(500, {
-				message: 'An error has occurred'
-			});
-		}
-		redirect(303, ghRedirect);
 	}
 } satisfies Actions;

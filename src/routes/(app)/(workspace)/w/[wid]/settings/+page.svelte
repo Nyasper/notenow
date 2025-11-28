@@ -1,38 +1,43 @@
 <script lang="ts">
-	import { applyAction, enhance } from '$app/forms';
-	import { toast } from 'svelte-sonner';
-	import type { PageData } from './$types';
-	import { handlePopoverLink } from '$lib/utils';
+	import type { PageProps } from './$types';
+	import { StickyNote } from '@lucide/svelte';
+	import defineAbilityFor, { type Actions } from '$lib/ability';
+	import { subject } from '@casl/ability';
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 
-	let isDeleting = $state(false);
+	const ability = $derived(defineAbilityFor(data.user, data.workspaceAccess));
 </script>
 
-<h3>Settings</h3>
-<!-- TODO: Check if user can update a workspace -->
-<a class="btn" href="/w/{data.workspace.id}/edit" onclick={handlePopoverLink('editWorkspace')}>
-	Edit Workspace</a
->
+<h3>Pages</h3>
+{#if data.pages.length === 0}
+	<div class="text-center">
+		<p>No Pages Yet</p>
+		<div class="text-end">
+			<!-- TODO: Check if the user can create pages -->
+			<a href="/w/{data.workspace.id}/new" class="btn btn-primary rounded-md">Create a Page</a>
+		</div>
+	</div>
+{:else}
+	<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+		{#each data.pages as page}
+			<a href="/p/{page.id}" class="no-underline">
+				<div
+					class="card bg-base-200 hover:bg-base-300 border-base-300 flex h-full justify-between rounded-md border-1 p-4"
+				>
+					<div>
+						<StickyNote size="22" class="mb-3" />
+						<h4 class="mt-0 mb-0">{page.title}</h4>
+					</div>
+				</div>
+			</a>
+		{/each}
+	</div>
+{/if}
 
-<!-- TODO: Check if user can delete a workspace -->
-<form
-	action="/w/{data.workspace.id}?/deleteWorkspace"
-	method="POST"
-	use:enhance={() => {
-		isDeleting = true;
-		return ({ result }) => {
-			if (result.type === 'redirect') {
-				toast.success('Workspace Deleted');
-				applyAction(result);
-			} else if (result.type === 'failure') {
-				toast.error('An error has occurred');
-			} else {
-				applyAction(result);
-			}
-			isDeleting = false;
-		};
-	}}
->
-	<button class="btn mt-4 bg-red-700">Delete Workspace</button>
-</form>
+{#each ['read', 'update', 'delete'] as action}
+	<div>
+		{action}:
+		{ability.can(action as Actions, subject('Workspace', data.workspace)) ? 'YES' : 'NO'}
+	</div>
+{/each}
