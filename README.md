@@ -3,7 +3,7 @@
 Notenow was built following the Udemy course "Svelte & SvelteKit: The Complete Guide [2025 Update]" (<https://www.udemy.com/course/svelte-and-sveltekit>). It is a simple note-taking app that demonstrates user authentication, workspace organization, and page-based notes.
 
 This application was made with the Svelte/Svelte-kit framework to build both the frontend interface and the backend.
-Also Postgres was used to store the users and data of the application.
+Also Postgres (with Drizzle as the ORM) was used to store the users and data of the application.
 
 Features:
 
