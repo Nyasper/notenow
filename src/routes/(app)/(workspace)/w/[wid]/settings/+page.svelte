@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { StickyNote } from '@lucide/svelte';
+	import StickyNote from '@lucide/svelte/icons/sticky-note';
 	import defineAbilityFor, { type Actions } from '$lib/ability';
 	import { subject } from '@casl/ability';
 

@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { fail, message, superValidate } from 'sveltekit-superforms';
-import { zod } from 'sveltekit-superforms/adapters';
+import { zod4 } from 'sveltekit-superforms/adapters';
 import { userLoginSchema } from '$lib/schemas/login-schema';
 import { userRegisterSchema } from '$lib/schemas/register-schema';
 import { auth } from '$lib/server/auth';
@@ -21,7 +21,7 @@ export const load = (async ({ locals }) => {
 				email: 'misiw75096@ihnpo.com',
 				password: '123456789'
 			},
-			zod(userLoginSchema)
+			zod4(userLoginSchema)
 		),
 		registerForm: await superValidate(
 			{
@@ -31,7 +31,7 @@ export const load = (async ({ locals }) => {
 				password: '123456789',
 				confirmPassword: '123456789'
 			},
-			zod(userRegisterSchema)
+			zod4(userRegisterSchema)
 		)
 	};
 }) satisfies PageServerLoad;
@@ -61,7 +61,7 @@ export const actions = {
 		redirect(303, ghRedirect);
 	},
 	login: async ({ request, cookies, url }) => {
-		const form = await superValidate(request, zod(userLoginSchema));
+		const form = await superValidate(request, zod4(userLoginSchema));
 		if (!form.valid) {
 			return fail(400, { form });
 		}
@@ -103,7 +103,7 @@ export const actions = {
 		redirect(303, url.searchParams.get('redirectTo') || '/app');
 	},
 	register: async ({ request }) => {
-		const form = await superValidate(request, zod(userRegisterSchema));
+		const form = await superValidate(request, zod4(userRegisterSchema));
 		if (!form.valid) {
 			return fail(400, { form });
 		}

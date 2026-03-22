@@ -1,8 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
-@plugin "daisyui";
 
-@plugin "daisyui" {
+@plugin 'daisyui' {
 	themes:
 		light --default,
 		black --prefersdark;
@@ -20,6 +19,6 @@
 
 @layer dropdown-menu {
 	.dropdown-menu {
-		@apply bg-base-200 border-base-300 z-1 mt-4 ml-0 min-w-52 rounded-md border-1 p-2 shadow-md transition-none!;
+		@apply bg-base-200 border-base-300 ! z-1 mt-4 ml-0 min-w-52 rounded-md border p-2 shadow-md transition-none;
 	}
 }

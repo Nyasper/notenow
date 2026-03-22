@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { FilePenLine, ShieldUser, StickyNote, View } from '@lucide/svelte';
+	import FilePenLine from '@lucide/svelte/icons/file-pen-line';
+	import ShieldUser from '@lucide/svelte/icons/shield-user';
+	import StickyNote from '@lucide/svelte/icons/sticky-note';
+	import View from '@lucide/svelte/icons/view';
 	import type { PageProps } from './$types';
 	import { handlePopoverLink } from '$lib/utils';
 
@@ -30,7 +33,7 @@
 				{#each data.workspace as workspace}
 					<a href="/w/{workspace.id}" class="no-underline">
 						<div
-							class="card bg-base-200 hover:bg-base-300 border-base-300 flex flex-row items-center rounded-md border-1 p-4"
+							class="card bg-base-200 hover:bg-base-300 border-base-300 flex flex-row items-center rounded-md border p-4"
 						>
 							<div class="avatar avatar-placeholder">
 								<div class=" w-12 rounded-md bg-blue-700">
@@ -63,7 +66,7 @@
 				{#each data.recentPages as page}
 					<a href="/p/{page.id}" class="no-underline">
 						<div
-							class="card bg-base-200 hover:bg-base-300 border-base-300 flex h-full justify-between rounded-md border-1 p-4"
+							class="card bg-base-200 hover:bg-base-300 border-base-300 flex h-full justify-between rounded-md border p-4"
 						>
 							<div>
 								<StickyNote size="22" class="mb-3" />
@@ -87,7 +90,7 @@
 			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 				{#each data.recentNotes as note}
 					<div
-						class="card bg-base-200 border-base-300 flex h-full justify-between rounded-md border-1 p-4"
+						class="card bg-base-200 border-base-300 flex h-full justify-between rounded-md border p-4"
 					>
 						<blockquote class="mt-0 mb-0">
 							{note.content.slice(0, 100)}...

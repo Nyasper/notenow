@@ -1,7 +1,7 @@
 <script lang="ts">
 	import FormMessage from '$components/FormMessage.svelte';
-	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { zodClient } from 'sveltekit-superforms/adapters';
+	import { superForm, type SuperValidated } from 'sveltekit-superforms';
+	import { zod4 } from 'sveltekit-superforms/adapters';
 	import { workspaceSchema, type WorkspaceSchema } from '$lib/schemas/workspace-schema';
 	import { Field, Control, Label, Description, FieldErrors } from 'formsnap';
 	import { toast } from 'svelte-sonner';
@@ -9,7 +9,7 @@
 	let { form: formProp }: { form: SuperValidated<WorkspaceSchema> } = $props();
 
 	const form = superForm(formProp, {
-		validators: zodClient(workspaceSchema),
+		validators: zod4(workspaceSchema),
 		validationMethod: 'oninput',
 		delayMs: 500,
 		resetForm: false,
@@ -23,7 +23,7 @@
 	const { form: formData, enhance, message, submitting, delayed } = form;
 </script>
 
-<div class="card bg-base-200 prose border-base-300 w-full rounded-md border-1">
+<div class="card bg-base-200 prose border-base-300 w-full rounded-md border">
 	<div class="card-body">
 		{#if $message}
 			<FormMessage message={$message} />

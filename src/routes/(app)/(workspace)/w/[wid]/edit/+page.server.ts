@@ -1,6 +1,6 @@
 import { superValidate } from 'sveltekit-superforms/server';
 import type { PageServerLoad } from './$types';
-import { zod } from 'sveltekit-superforms/adapters';
+import { zod4 } from 'sveltekit-superforms/adapters';
 import { workspaceSchema } from '$lib/schemas/workspace-schema';
 import { db } from '$lib/server/db';
 import { workspaces } from '$lib/server/db/schema';
@@ -27,14 +27,14 @@ export const load = (async ({ params }) => {
 		.then((r) => r[0]);
 	if (!workspace) error(404, 'Not found');
 	return {
-		form: await superValidate(workspace, zod(workspaceSchema)),
+		form: await superValidate(workspace, zod4(workspaceSchema)),
 		workspaceAccess
 	};
 }) satisfies PageServerLoad;
 
 export const actions = {
 	default: async ({ request, locals, params }) => {
-		const form = await superValidate(request, zod(workspaceSchema));
+		const form = await superValidate(request, zod4(workspaceSchema));
 
 		if (!locals.session) {
 			return message(form, 'Unauthorized', { status: 401 });

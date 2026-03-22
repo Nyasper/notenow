@@ -1,5 +1,10 @@
 <script lang="ts">
-	import { Edit, FilePlus2, Heart, MessagesSquare, Share, Sparkles } from '@lucide/svelte';
+	import Edit from '@lucide/svelte/icons/edit';
+	import FilePlus2 from '@lucide/svelte/icons/file-plus-2';
+	import Heart from '@lucide/svelte/icons/heart';
+	import MessagesSquare from '@lucide/svelte/icons/messages-square';
+	import Share from '@lucide/svelte/icons/share';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import type { PageProps } from './$types';
 	import defineAbilityFor from '$lib/ability';
 	import { subject } from '@casl/ability';
@@ -35,13 +40,13 @@
 			>
 		{/if}
 		{#if ability.can('manage', subject('Page', { id: data.page.id }))}
-			<a href="" class="btn btn-primary btn-sm me-1"><Share size="16" /> Share</a>
+			<a href="#a" class="btn btn-primary btn-sm me-1"><Share size="16" /> Share</a>
 		{/if}
-		<a href="" class="btn btn-primary btn-sm me-1"><Sparkles size="16" /> Summarize</a>
+		<a href="#a" class="btn btn-primary btn-sm me-1"><Sparkles size="16" /> Summarize</a>
 	</div>
 </div>
 
-<div class="max-w-[900px]">
+<div class="max-w-225">
 	{#await data.notes}
 		{#each { length: 4 }}
 			<div class="card bg-base-200 mb-4 rounded-md p-4">
@@ -55,10 +60,10 @@
 		{#each notes as note}
 			<div class="card bg-base-200 mb-4 rounded-md p-4">
 				<div
-					class="group border-b-base-100 -m-4 mb-4 flex items-center justify-between border-b-1 px-4 py-2"
+					class="group border-b-base-100 -m-4 mb-4 flex items-center justify-between border-b px-4 py-2"
 				>
 					<div>
-						<a href="" class="btn btn-outline border-base-300 btn-sm"
+						<a href="#a" class="btn btn-outline border-base-300 btn-sm"
 							><Sparkles size="16" /> Summarize</a
 						>
 					</div>
@@ -77,8 +82,8 @@
 				</div>
 				<p class="font-bold">Posted By: {note.username}</p>
 				<div class="flex justify-end gap-2">
-					<a href="" class="btn btn-outline btn-sm"><MessagesSquare size="16" /> Comments</a>
-					<a href="" class="btn btn-outline btn-sm"><Heart size="16" /> Like</a>
+					<a href="#a" class="btn btn-outline btn-sm"><MessagesSquare size="16" /> Comments</a>
+					<a href="#a" class="btn btn-outline btn-sm"><Heart size="16" /> Like</a>
 				</div>
 			</div>
 		{/each}

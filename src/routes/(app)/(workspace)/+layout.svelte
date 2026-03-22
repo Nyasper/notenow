@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
-	import { Settings, StickyNote, User } from '@lucide/svelte';
+	import Settings from '@lucide/svelte/icons/settings';
+	import StickyNote from '@lucide/svelte/icons/sticky-note';
+	import User from '@lucide/svelte/icons/user';
 
 	import { page } from '$app/state';
 	import FormMessage from '$components/FormMessage.svelte';
@@ -15,7 +17,7 @@
 
 <div class="flex h-full">
 	<div class="bg-base-100 border-base-300 flex w-65 flex-col border-r">
-		<div class="bg-base-100 border-b-base-300 flex flex-row items-center border-b-1 p-4">
+		<div class="bg-base-100 border-b-base-300 flex flex-row items-center border-b p-4">
 			<div class="avatar avatar-placeholder">
 				<div class=" w-10 rounded-md bg-blue-700">
 					<span class="text-lg text-white">{data.workspace.name[0].toUpperCase()}</span>

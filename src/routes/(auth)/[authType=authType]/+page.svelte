@@ -2,21 +2,25 @@
 	import { page } from '$app/state';
 	import { superForm } from 'sveltekit-superforms';
 	import type { PageProps } from './$types';
-	import { zodClient } from 'sveltekit-superforms/adapters';
+	import { zod4 } from 'sveltekit-superforms/adapters';
 	import { userLoginSchema } from '$lib/schemas/login-schema';
 	import { userRegisterSchema } from '$lib/schemas/register-schema';
-	import { AtSign, Github, Lock, NotebookPen, User } from '@lucide/svelte';
+	import AtSign from '@lucide/svelte/icons/at-sign';
+	import Github from '@lucide/svelte/icons/github';
+	import Lock from '@lucide/svelte/icons/lock';
+	import NotebookPen from '@lucide/svelte/icons/notebook-pen';
+	import User from '@lucide/svelte/icons/user';
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import FormMessage from '$components/FormMessage.svelte';
 
 	let { data }: PageProps = $props();
 
 	const loginForm = superForm(data.loginForm, {
-		validators: zodClient(userLoginSchema)
+		validators: zod4(userLoginSchema)
 	});
 
 	const registerForm = superForm(data.registerForm, {
-		validators: zodClient(userRegisterSchema)
+		validators: zod4(userRegisterSchema)
 	});
 
 	const {
@@ -39,9 +43,9 @@
 </script>
 
 <div class=" flex h-screen w-full items-center justify-center p-5">
-	<div class="card bg-base-200 prose border-base-300 w-full max-w-100 rounded-md border-1">
+	<div class="card bg-base-200 prose border-base-300 w-full max-w-100 rounded-md border">
 		<div class="card-body">
-			<h1 class="mb-0 mb-4 flex items-center">
+			<h1 class="mb-4 flex items-center">
 				<NotebookPen /> <span class="ms-2 text-2xl">NotesApp</span>
 			</h1>
 			<h2 class="card-title mt-0 mb-0">

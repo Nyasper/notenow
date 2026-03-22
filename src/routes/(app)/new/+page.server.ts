@@ -4,7 +4,7 @@ import { db } from '$lib/server/db';
 import { roles, workspaceAccess, workspaces } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
 import { superValidate } from 'sveltekit-superforms';
-import { zod } from 'sveltekit-superforms/adapters';
+import { zod4 } from 'sveltekit-superforms/adapters';
 import { workspaceSchema } from '$lib/schemas/workspace-schema';
 import { fail } from 'sveltekit-superforms';
 import { message } from 'sveltekit-superforms';
@@ -14,14 +14,14 @@ export const load = (async () => {
 	requireLogin();
 
 	return {
-		form: await superValidate(zod(workspaceSchema))
+		form: await superValidate(zod4(workspaceSchema))
 	};
 }) satisfies PageServerLoad;
 
 export const actions = {
 	default: async ({ request, locals }) => {
 		await new Promise((resolve) => setTimeout(resolve, 3000));
-		const form = await superValidate(request, zod(workspaceSchema));
+		const form = await superValidate(request, zod4(workspaceSchema));
 		if (!locals.session) {
 			return message(form, 'Unauthorized', { status: 401 });
 		}

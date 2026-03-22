@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { NotebookPen } from '@lucide/svelte';
+	import NotebookPen from '@lucide/svelte/icons/notebook-pen';
 	import type { LayoutProps } from './$types';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';

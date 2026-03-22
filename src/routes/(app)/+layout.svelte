@@ -2,7 +2,12 @@
 	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
 	import { applyAction, enhance } from '$app/forms';
-	import { ChevronDown, MoonIcon, NotebookPen, Plus, StickyNote, Sun } from '@lucide/svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import MoonIcon from '@lucide/svelte/icons/moon';
+	import NotebookPen from '@lucide/svelte/icons/notebook-pen';
+	import Plus from '@lucide/svelte/icons/plus';
+	import StickyNote from '@lucide/svelte/icons/sticky-note';
+	import Sun from '@lucide/svelte/icons/sun';
 	import { page } from '$app/state';
 	import { toast, Toaster } from 'svelte-sonner';
 	import { handlePopoverLink } from '$lib/utils';
@@ -16,7 +21,7 @@
 </script>
 
 <div class="flex h-svh flex-col">
-	<div class="navbar bg-base-100 border-b-base-300 border-b-1 px-4 shadow-sm">
+	<div class="navbar bg-base-100 border-b-base-300 border-b px-4 shadow-sm">
 		<div class="flex flex-1 items-center gap-4">
 			<a class="flex items-center no-underline" href="/app"
 				><NotebookPen /> <span class="ms-2">NoteNow</span></a
@@ -57,9 +62,9 @@
 				<div tabindex="0" role="menu" class="menu menu-md dropdown-content dropdown-menu">
 					<ul>
 						<li>
-							<a class="rounded-md">Profile</a>
+							<a href="#a" class="rounded-md">Profile</a>
 						</li>
-						<li><a class="rounded-md">Settings</a></li>
+						<li><a href="#a" class="rounded-md">Settings</a></li>
 					</ul>
 					<form
 						method="POST"
@@ -117,7 +122,7 @@
 			<ChevronDown size="18" />
 		</button>
 		<ul
-			class="dropdown dropdown-start menu menu-md dropdown-content dropdown-menu min-w-[300px]!"
+			class="dropdown dropdown-start menu menu-md dropdown-content dropdown-menu min-w-75!"
 			popover
 			id="popover-1"
 			style="position-anchor:--anchor-1"
@@ -170,7 +175,7 @@
 			<ChevronDown size="18" />
 		</button>
 		<ul
-			class="dropdown dropdown-start menu menu-md dropdown-content dropdown-menu min-w-[300px]!"
+			class="dropdown dropdown-start menu menu-md dropdown-content dropdown-menu min-w-75!"
 			popover
 			id="popover-2"
 			style="position-anchor:--anchor-2"
@@ -207,7 +212,7 @@
 {#snippet createPageButton()}
 	{#if data.user}
 		<li class="ms-2">
-			<a class="btn btn-md rounded-md bg-orange-600 px-2 font-normal text-black">
+			<a href="#a" class="btn btn-md rounded-md bg-orange-600 px-2 font-normal text-black">
 				Create <Plus size="18" />
 			</a>
 		</li>
